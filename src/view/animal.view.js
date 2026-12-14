@@ -1,24 +1,21 @@
 export default class AnimalView {
-    constructor(animal) {    
-        this.listanimal = animal;
-    }
 
-    showAnimal() {
-        return this.listanimal.map((animal) => {
+    showAnimal(animals) {
+        return animals.map((animals) => {
             const animalElement = document.createElement("div");
             animalElement.classList.add("animal");
 
             const nome = document.createElement("h2");
-            nome.textContent = animal.nomeCientifico;
+            nome.textContent = animals.nomeCientifico;
 
             const especie = document.createElement("p");
-            especie.textContent = `Espécie: ${animal.especie}`;
+            especie.textContent = `Espécie: ${animals.especie}`;
 
             const classe = document.createElement("p");
-            classe.textContent = `Classe: ${animal.classe}`;
+            classe.textContent = `Classe: ${animals.classe}`;
 
             const descricao = document.createElement("p");
-            descricao.textContent = animal.descricao;
+            descricao.textContent = animals.descricao;
 
             animalElement.append(nome, especie, classe, descricao);
             return animalElement;
