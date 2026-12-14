@@ -9,11 +9,12 @@ const animalSection = document.querySelector("#animal-section");
     //AnimalController.addAnimal(nomeCientifico, especie, classe, descricao);
 //}
 
-animais.forEach(([nomeCientifico, especie, classe, descricao]) => {
-    AnimalController.addAnimal(nomeCientifico, especie, classe, descricao);
+animais.forEach(([nomeCientifico, nome, especie, classe, descricao]) => {
+    AnimalController.addAnimal(nomeCientifico, nome, especie, classe, descricao);
 });
 
 if (animalSection) {
+    AnimalController.organizeAnimals();
     const animalElements = AnimalController.getAnimals();
     animalSection.append(...animalElements);
 }

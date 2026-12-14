@@ -6,12 +6,17 @@ import AnimalView from "../view/animal.view.js";
 export default class AnimalController{
     static animals = []
 
-    static addAnimal(nomeCientifico, especie, classe, descricao) {
-        this.animals.push(new Animal(nomeCientifico, especie, classe, descricao));
+    static addAnimal(nomeCientifico, nome, especie, classe, descricao) {
+        this.animals.push(new Animal(nomeCientifico, nome, especie, classe, descricao));
     }
 
     static getAnimals() {
         const animalView = new AnimalView();
         return animalView.showAnimal(this.animals);
+    }
+
+    static organizeAnimals() {
+        // Organiza animais pela ordem alfabética do nome científico
+        this.animals.sort((a, b) => a.nomeCientifico.localeCompare(b.nomeCientifico));
     }
 }

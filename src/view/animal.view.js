@@ -5,8 +5,11 @@ export default class AnimalView {
             const animalElement = document.createElement("div");
             animalElement.classList.add("animal");
 
-            const nome = document.createElement("h2");
-            nome.textContent = animals.nomeCientifico;
+            const nomeCient = document.createElement("h2");
+            nomeCient.textContent = animals.nomeCientifico;
+
+            const nome = document.createElement("p");
+            nome.textContent = `Nome: ${animals.nome}`;
 
             const especie = document.createElement("p");
             especie.textContent = `Espécie: ${animals.especie}`;
@@ -17,7 +20,7 @@ export default class AnimalView {
             const descricao = document.createElement("p");
             descricao.textContent = animals.descricao;
 
-            animalElement.append(nome, especie, classe, descricao);
+            animalElement.append(nomeCient, nome, especie, classe, descricao);
             return animalElement;
         });
     }
